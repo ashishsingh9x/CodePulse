@@ -1,3 +1,5 @@
+import { Category } from "../../category/models/category.model";
+
 export interface AddBlogpostRequest {
     title: string;
     shortDescription: string;
@@ -7,6 +9,7 @@ export interface AddBlogpostRequest {
     author: string;
     publishedDate: Date;
     isVisible: boolean;
+    categories: string[];
 }
 
 export interface Blogpost {
@@ -19,4 +22,5 @@ export interface Blogpost {
     author: string;
     publishedDate: Date;
     isVisible: boolean;
+    categories: Category[]
 }

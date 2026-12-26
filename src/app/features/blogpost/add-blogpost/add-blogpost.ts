@@ -4,6 +4,7 @@ import { BlogPostService } from '../services/blog-post-service';
 import { AddBlogpostRequest } from '../models/blogpost.model';
 import { Router } from '@angular/router';
 import { MarkdownComponent } from 'ngx-markdown';
+import { CategoryService } from '../../category/services/category-service';
 
 @Component({
   selector: 'app-add-blogpost',
@@ -13,7 +14,10 @@ import { MarkdownComponent } from 'ngx-markdown';
 })
 export class AddBlogpost {
   private blogPostService = inject(BlogPostService);
+  private categoryService = inject(CategoryService);
   router = inject(Router);
+  private categoriesResourceRef = this.categoryService.getAllCategories();
+  categoryResponse = this.categoriesResourceRef.value;
 
   addBlogPostForm = new FormGroup({
     title: new FormControl<string>('', {
@@ -46,7 +50,8 @@ export class AddBlogpost {
     }),
     isVisible: new FormControl<boolean>(true, {
       nonNullable: true
-    })
+    }),
+    categories: new FormControl<string[]>([])
   });
 
   onSubmit() {
@@ -59,7 +64,8 @@ export class AddBlogpost {
       urlHandle: formRawValue.urlHandle,
       featuredImageUrl: formRawValue.featuredImageUrl,
       publishedDate: new Date(formRawValue.publishedDate),
-      isVisible: formRawValue.isVisible
+      isVisible: formRawValue.isVisible,
+      categories: formRawValue.categories ?? []
     };
     this.blogPostService.createBlogPost(requestDto).subscribe({
       next: (response) => {
