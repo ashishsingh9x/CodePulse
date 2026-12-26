@@ -12,6 +12,18 @@ export interface AddBlogpostRequest {
     categories: string[];
 }
 
+export interface UpdateBlogpostRequest {
+    title: string;
+    shortDescription: string;
+    content: string;
+    featuredImageUrl: string;
+    urlHandle: string;
+    author: string;
+    publishedDate: Date;
+    isVisible: boolean;
+    categories: string[];
+}
+
 export interface Blogpost {
     id: string;
     title: string;
@@ -20,7 +32,7 @@ export interface Blogpost {
     featuredImageUrl: string;
     urlHandle: string;
     author: string;
-    publishedDate: Date;
+    publishedDate: string;
     isVisible: boolean;
     categories: Category[]
 }
