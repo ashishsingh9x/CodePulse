@@ -3,10 +3,11 @@ import { FormControl, FormGroup, Validators, ɵInternalFormsSharedModule, Reacti
 import { BlogPostService } from '../services/blog-post-service';
 import { AddBlogpostRequest } from '../models/blogpost.model';
 import { Router } from '@angular/router';
+import { MarkdownComponent } from 'ngx-markdown';
 
 @Component({
   selector: 'app-add-blogpost',
-  imports: [ɵInternalFormsSharedModule, ReactiveFormsModule],
+  imports: [ɵInternalFormsSharedModule, ReactiveFormsModule, MarkdownComponent],
   templateUrl: './add-blogpost.html',
   styleUrl: './add-blogpost.css',
 })
