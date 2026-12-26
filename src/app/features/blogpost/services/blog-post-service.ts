@@ -26,4 +26,8 @@ export class BlogPostService {
   updateBlogPost(id: string, body: UpdateBlogpostRequest): Observable<Blogpost> {
     return this.http.put<Blogpost>(`${this.apiBaseUrl}/api/blogposts/${id}`, body);
   }
+
+  deleteBlogPost(id: string): Observable<Blogpost> {
+    return this.http.delete<Blogpost>(`${this.apiBaseUrl}/api/blogposts/${id}`);
+  }
 }
