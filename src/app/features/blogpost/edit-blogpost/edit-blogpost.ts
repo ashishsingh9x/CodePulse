@@ -5,6 +5,7 @@ import { MarkdownComponent } from 'ngx-markdown';
 import { CategoryService } from '../../category/services/category-service';
 import { UpdateBlogpostRequest } from '../models/blogpost.model';
 import { Router } from '@angular/router';
+import { ImageSelectorService } from '../../../shared/services/image-selector-service';
 
 @Component({
   selector: 'app-edit-blogpost',
@@ -16,6 +17,8 @@ export class EditBlogpost {
   id = input<string>();
   blogPostService = inject(BlogPostService);
   categoryService = inject(CategoryService);
+  imageSelectorService = inject(ImageSelectorService);
+
   router = inject(Router);
   private blogPostRef = this.blogPostService.getAllBlogPostById(this.id);
   blogPostResponse = this.blogPostRef.value;
@@ -25,11 +28,11 @@ export class EditBlogpost {
   editBlogPostForm = new FormGroup({
     title: new FormControl<string>('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(3), Validators.maxLength(30)]
+      validators: [Validators.required, Validators.minLength(3), Validators.maxLength(100)]
     }),
     shortDescription: new FormControl<string>('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(10), Validators.maxLength(100)]
+      validators: [Validators.required, Validators.minLength(10), Validators.maxLength(500)]
     }),
     content: new FormControl<string>('', {
       nonNullable: true,
@@ -73,6 +76,15 @@ export class EditBlogpost {
     }    
   })
 
+  selectedImageEffectRef = effect(() => {
+    const selectedImageUrl = this.imageSelectorService.selectedImage();
+    if (selectedImageUrl) {
+      this.editBlogPostForm.patchValue({
+        featuredImageUrl: selectedImageUrl
+      })
+    }
+  })
+
   onSubmit() {
     const id = this.id();
     if (id && this.editBlogPostForm.valid) {
@@ -113,5 +125,9 @@ export class EditBlogpost {
         }
       })
     }
+  }
+
+  openImageSelector() {
+    this.imageSelectorService.displayImageSelector();    
   }
 }

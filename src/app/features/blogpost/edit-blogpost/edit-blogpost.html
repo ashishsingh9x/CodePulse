@@ -30,7 +30,9 @@
         </div>
 
          <div class="mb-3">
-            <label class="form-label">Featured Image URL</label>
+            <label class="form-label">Featured Image URL
+                <button type="button" class="btn btn-light" (click)="openImageSelector()">Select Images</button>
+            </label>
             @if(editBlogPostForm.controls.featuredImageUrl.getRawValue()) {
                 <div>
                     <img style="width: 100px;" class="my-2" 

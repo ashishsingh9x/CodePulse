@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators, ɵInternalFormsSharedModule, ReactiveFormsModule } from '@angular/forms';
 import { BlogPostService } from '../services/blog-post-service';
 import { AddBlogpostRequest } from '../models/blogpost.model';
 import { Router } from '@angular/router';
 import { MarkdownComponent } from 'ngx-markdown';
 import { CategoryService } from '../../category/services/category-service';
+import { ImageSelectorService } from '../../../shared/services/image-selector-service';
 
 @Component({
   selector: 'app-add-blogpost',
@@ -15,6 +16,7 @@ import { CategoryService } from '../../category/services/category-service';
 export class AddBlogpost {
   private blogPostService = inject(BlogPostService);
   private categoryService = inject(CategoryService);
+  private imageSelectorService = inject(ImageSelectorService);
   router = inject(Router);
   private categoriesResourceRef = this.categoryService.getAllCategories();
   categoryResponse = this.categoriesResourceRef.value;
@@ -54,6 +56,15 @@ export class AddBlogpost {
     categories: new FormControl<string[]>([])
   });
 
+  selectedImageEffectRef = effect(() => {
+    const selectedImageUrl = this.imageSelectorService.selectedImage();
+    if (selectedImageUrl) {
+      this.addBlogPostForm.patchValue({
+        featuredImageUrl: selectedImageUrl
+      })
+    }
+  })
+
   onSubmit() {
     const formRawValue = this.addBlogPostForm.getRawValue();
     const requestDto: AddBlogpostRequest = {
@@ -76,5 +87,9 @@ export class AddBlogpost {
         console.error("Something went wrong!");
       }
     });
+  }
+
+  openImageSelector() {
+    this.imageSelectorService.displayImageSelector();    
   }
 }
