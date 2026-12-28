@@ -23,6 +23,10 @@ export class BlogPostService {
     return httpResource<Blogpost>(() => `${this.apiBaseUrl}/api/blogposts/${id()}`);
   }
 
+  getAllBlogPostByUrlHandle(urlHandle: InputSignal<string | undefined>): HttpResourceRef<Blogpost | undefined> {
+    return httpResource<Blogpost>(() => `${this.apiBaseUrl}/api/blogposts/${urlHandle()}`);
+  }
+
   updateBlogPost(id: string, body: UpdateBlogpostRequest): Observable<Blogpost> {
     return this.http.put<Blogpost>(`${this.apiBaseUrl}/api/blogposts/${id}`, body);
   }
