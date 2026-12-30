@@ -14,7 +14,8 @@ export class CategoryService {
 
   addCategory(category: AddCategoryRequest) {
     this.addCategoryStatus.set('loading');
-    this.http.post<void>(`${this.apiBaseUrl}/api/Categories`, category).subscribe({
+    this.http.post<void>(`${this.apiBaseUrl}/api/Categories`, category, 
+      { withCredentials: true }).subscribe({
       next: () => {
         this.addCategoryStatus.set('success');
       },
@@ -34,7 +35,9 @@ export class CategoryService {
 
   updateCategory(id: string, updateCategoryRequestDto: EditCategoryRequest) {
     this.updateCategoryStatus.set('loading');
-    this.http.put<void>(`${this.apiBaseUrl}/api/categories/${id}`, updateCategoryRequestDto).subscribe({
+    this.http.put<void>(`${this.apiBaseUrl}/api/categories/${id}`, updateCategoryRequestDto,
+      { withCredentials: true }
+    ).subscribe({
       next: () => {
         this.updateCategoryStatus.set('success');
       },
@@ -44,7 +47,7 @@ export class CategoryService {
     });
   }
 
-  deleteCategory(id: string) {
-    return this.http.delete<void>(`${this.apiBaseUrl}/api/categories/${id}`);
+  deleteCategory(id: string) {        
+    return this.http.delete<void>(`${this.apiBaseUrl}/api/categories/${id}`, { withCredentials: true });
   }
 }

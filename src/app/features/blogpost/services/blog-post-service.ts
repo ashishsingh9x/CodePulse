@@ -12,7 +12,7 @@ export class BlogPostService {
   apiBaseUrl = environment.apiBaseUrl;
 
   createBlogPost(data: AddBlogpostRequest) :Observable<Blogpost> {
-    return this.http.post<Blogpost>(`${this.apiBaseUrl}/api/blogposts`, data);
+    return this.http.post<Blogpost>(`${this.apiBaseUrl}/api/blogposts`, data, { withCredentials: true });
   }
 
   getAllBlogPost(): HttpResourceRef<Blogpost[] | undefined> {
@@ -28,10 +28,10 @@ export class BlogPostService {
   }
 
   updateBlogPost(id: string, body: UpdateBlogpostRequest): Observable<Blogpost> {
-    return this.http.put<Blogpost>(`${this.apiBaseUrl}/api/blogposts/${id}`, body);
+    return this.http.put<Blogpost>(`${this.apiBaseUrl}/api/blogposts/${id}`, body, { withCredentials: true });
   }
 
   deleteBlogPost(id: string): Observable<Blogpost> {
-    return this.http.delete<Blogpost>(`${this.apiBaseUrl}/api/blogposts/${id}`);
+    return this.http.delete<Blogpost>(`${this.apiBaseUrl}/api/blogposts/${id}`, { withCredentials: true });
   }
 }
