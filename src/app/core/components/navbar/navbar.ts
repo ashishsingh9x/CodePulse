@@ -11,4 +11,8 @@ import { AuthService } from '../../../features/auth/services/auth-service';
 export class Navbar {
   authService = inject(AuthService);
   
+
+  onLogout() {
+    this.authService.logout();
+  }
 }
