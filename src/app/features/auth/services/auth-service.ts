@@ -30,7 +30,7 @@ export class AuthService {
     }, {
       withCredentials: true
     }).pipe(
-      tap((userResponse) => this.user.set(userResponse))
+      tap((userResponse) => this.setUser(userResponse))
     )
   }
 
@@ -40,7 +40,7 @@ export class AuthService {
     ).subscribe({
       next: () => {
         // clear out user signal
-        this.user.set(null);
+        this.setUser(null);
         // redirec to login page
         this.router.navigate(['/login']);
       },
@@ -48,5 +48,16 @@ export class AuthService {
 
       }
     })
+  }
+
+  setUser(updatedUser: User | null) {
+    if (updatedUser) {
+      this.user.set({
+        email: updatedUser.email,
+        roles: updatedUser.roles.map(r => r.toLowerCase())
+      })
+    } else {
+      this.user.set(null);
+    }
   }
 }
