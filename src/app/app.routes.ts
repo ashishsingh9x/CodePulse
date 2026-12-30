@@ -8,6 +8,7 @@ import { EditBlogpost } from './features/blogpost/edit-blogpost/edit-blogpost';
 import { Home } from './features/public/home/home';
 import { BlogDetails } from './features/public/blog-details/blog-details';
 import { Login } from './features/auth/login/login';
+import { adminGuard } from './features/auth/guards/admin-guard';
 
 export const routes: Routes = [
     {
@@ -24,26 +25,32 @@ export const routes: Routes = [
     },
     {
         path: "admin/categories",
-        component: CategoryList
+        component: CategoryList,
+        canActivate: [adminGuard]
     },
     {
         path: "admin/categories/add",
-        component: AddCategory
+        component: AddCategory,
+        canActivate: [adminGuard]
     },
     {
         path: "admin/categories/edit/:id",
-        component: EditCategory
+        component: EditCategory,
+        canActivate: [adminGuard]
     },
     {
         path: "admin/blogposts",
-        component: BlogpostList
+        component: BlogpostList,
+        canActivate: [adminGuard]
     },
     {
         path: "admin/blogposts/add",
-        component: AddBlogpost
+        component: AddBlogpost,
+        canActivate: [adminGuard]
     },
     {
         path: "admin/blogposts/edit/:id",
-        component: EditBlogpost
+        component: EditBlogpost,
+        canActivate: [adminGuard]
     },
 ];
