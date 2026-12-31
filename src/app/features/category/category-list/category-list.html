@@ -64,7 +64,24 @@
                             </tr>
                         }
                     </tbody>
-                </table>               
+                </table>    
+                
+                <p>Total categories: {{totalCount() ?? 0}}</p>
+                <nav aria-label="Page navigation">
+                    <ul class="pagination">
+                        <li class="page-item" [class.disabled]="(pageNumber() ?? 1) <= 1">
+                            <button class="page-link" type="button" (click)="previousPage()" [disabled]="(pageNumber() ?? 1) <= 1">Previous</button>
+                        </li>
+                        @for (page of pages(); track page) {
+                            <li class="page-item" [class.active]="page === pageNumber()">
+                                <button class="page-link" type="button" (click)="goToPage(page)">{{page}}</button>
+                            </li>
+                        }
+                        <li class="page-item" [class.disabled]="(pageNumber() ?? 1) >= pages().length">
+                            <button class="page-link" type="button" (click)="nextPage()" [disabled]="(pageNumber() ?? 1) >= pages().length">Next</button>
+                        </li>
+                    </ul>
+                </nav>
             }
         }
     </div>
