@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CategoryService } from '../services/category-service';
 
@@ -10,9 +10,14 @@ import { CategoryService } from '../services/category-service';
 })
 export class CategoryList {
   private categoryService = inject(CategoryService);
-  private getAllCategoriesRef = this.categoryService.getAllCategories();
+  private query = signal<string | undefined>(undefined);
+  private getAllCategoriesRef = this.categoryService.getAllCategories(this.query);
 
   isLoading = this.getAllCategoriesRef.isLoading;
   isError = this.getAllCategoriesRef.error;
   value = this.getAllCategoriesRef.value;
+
+  onSearch(queryText: string) {
+    this.query.set(queryText || undefined);
+  }
 }

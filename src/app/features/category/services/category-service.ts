@@ -1,5 +1,5 @@
-import { HttpClient, httpResource } from '@angular/common/http';
-import { inject, Injectable, InputSignal, signal } from '@angular/core';
+import { HttpClient, HttpParams, httpResource } from '@angular/common/http';
+import { inject, Injectable, InputSignal, Signal, signal } from '@angular/core';
 import { AddCategoryRequest, Category, EditCategoryRequest } from '../models/category.model';
 import { environment } from '../../../../environments/environment';
 
@@ -25,8 +25,20 @@ export class CategoryService {
     });
   }
 
-  getAllCategories() {
-    return httpResource<Category[]>(() => `${this.apiBaseUrl}/api/categories`);
+  getAllCategories(query?: Signal<string | undefined>) {
+    return httpResource<Category[]>(() => {
+      let params = new HttpParams();
+      const searchQuery = query?.()?.trim();
+
+      if (searchQuery) {
+        params = params.append('query', searchQuery);
+      }
+
+      return {
+        url: `${this.apiBaseUrl}/api/categories`,
+        params
+      };
+    });
   }
 
   getCategoryById(id: InputSignal<string | undefined>) {
