@@ -11,7 +11,13 @@ import { CategoryService } from '../services/category-service';
 export class CategoryList {
   private categoryService = inject(CategoryService);
   private query = signal<string | undefined>(undefined);
-  private getAllCategoriesRef = this.categoryService.getAllCategories(this.query);
+  private sortBy = signal<string | undefined>(undefined);
+  private sortDirection = signal<string | undefined>(undefined);
+  private getAllCategoriesRef = this.categoryService.getAllCategories(
+    this.query,
+    this.sortBy,
+    this.sortDirection
+  );
 
   isLoading = this.getAllCategoriesRef.isLoading;
   isError = this.getAllCategoriesRef.error;
@@ -19,5 +25,10 @@ export class CategoryList {
 
   onSearch(queryText: string) {
     this.query.set(queryText || undefined);
+  }
+
+  sort(sortBy: string, sortDirection: string) {
+    this.sortBy.set(sortBy);
+    this.sortDirection.set(sortDirection);
   }
 }

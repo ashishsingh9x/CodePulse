@@ -25,13 +25,23 @@ export class CategoryService {
     });
   }
 
-  getAllCategories(query?: Signal<string | undefined>) {
+  getAllCategories(query?: Signal<string | undefined>, sortBy?: Signal<string | undefined>, sortDirection?: Signal<string | undefined>) {
     return httpResource<Category[]>(() => {
       let params = new HttpParams();
       const searchQuery = query?.()?.trim();
+      const sortByQuery = sortBy?.();
+      const sortDirectionQuery = sortDirection?.();
 
       if (searchQuery) {
         params = params.append('query', searchQuery);
+      }
+
+      if (sortByQuery) {
+        params = params.append('sortBy', sortByQuery);
+      }
+
+      if (sortDirectionQuery) {
+        params = params.append('sortDirection', sortDirectionQuery);
       }
 
       return {
